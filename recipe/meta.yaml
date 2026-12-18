@@ -11,7 +11,7 @@ source:
   sha256: a7ced37f4102b745ac86d6a70a9da399cc139ff168ba6b8002b4d8d43c900c15
 
 build:
-  number: 3
+  number: 4
   run_exports:
     - {{ pin_subpackage('epoxy', max_pin='x.x') }}
 
@@ -36,6 +36,7 @@ requirements:
   run:
     - libegl-devel              # [linux]
     - libgl-devel               # [linux]
+    - libgles                   # [linux]
     - libglx-devel              # [linux]
 
 test:
@@ -50,6 +51,7 @@ test:
     - test -f $PREFIX/include/epoxy/glx.h            # [linux]
     - test -f $PREFIX/include/epoxy/glx_generated.h  # [linux]
     - test -f $PREFIX/lib/libepoxy${SHLIB_EXT}       # [unix]
+    - test -f $PREFIX/lib/libGLESv2.so.2             # [linux]
     - if not exist %PREFIX%\\Library\\include\\epoxy\\common.h exit 1         # [win]
     - if not exist %PREFIX%\\Library\\include\\epoxy\\gl.h exit 1             # [win]
     - if not exist %PREFIX%\\Library\\include\\epoxy\\gl_generated.h exit 1   # [win]
